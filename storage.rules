@@ -1,0 +1,43 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function esPersonal() {
+      return request.auth != null
+        && firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data.role in ["administrador", "recepcion", "operador", "caja"];
+    }
+    function esOperador() {
+      return request.auth != null
+        && firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data.role in ["administrador", "recepcion", "operador"];
+    }
+    function esAdmin() {
+      return request.auth != null
+        && firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data.role == "administrador";
+    }
+
+    match /vehiculos/{uid}/{archivo} {
+      allow read: if request.auth != null && (request.auth.uid == uid || esPersonal());
+      allow write: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches("image/.*");
+    }
+
+    match /ordenes/{ordenId}/{archivo} {
+      allow read: if request.auth != null && (
+        firestore.get(/databases/(default)/documents/ordenes/$(ordenId)).data.clienteUid == request.auth.uid
+        || esPersonal()
+      );
+      allow write: if esOperador()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches("image/.*")
+        && firestore.get(/databases/(default)/documents/ordenes/$(ordenId)).data.estado in ["recibida", "en_inspeccion", "en_proceso", "en_revision_final", "listo_para_entregar"];
+    }
+
+    match /catalogo/{archivo} {
+      allow read: if true;
+      allow write: if esAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches("image/.*");
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "tettos_car_wash_2.0",
+  "version": "1.0.0",
+  "description": "Esta carpeta reúne los recursos visuales y una referencia técnica compartidos para desarrollar el sistema exclusivo de TETTO'S CAR WASH 2.0 (Poptún, Petén, Guatemala).",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/domain.test.js",
+    "test:reglas": "firebase emulators:exec --project demo-tettos --only firestore \"node --test tests/reglas.test.js\"",
+    "manual": "node scripts/generar-manual.mjs",
+    "dev": "node scripts/servidor.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.6.0",
+    "pdfkit": "^0.21.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

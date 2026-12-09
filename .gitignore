@@ -1,0 +1,14 @@
+node_modules/
+.tools/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*-debug.log
+emulator-data/
+02_Referencias_Tecnicas/
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
+documentacion/capturas/*.png
