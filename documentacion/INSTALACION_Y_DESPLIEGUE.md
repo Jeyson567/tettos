@@ -4,12 +4,12 @@
 
 El cliente y el personal abren el sitio en el navegador del teléfono, la tableta o la computadora. No instalan Java, no inician emuladores y no abren terminales.
 
-La dirección de producción, cuando el sitio esté publicado en Firebase Hosting del proyecto `tettos-carwash`, es:
+La dirección de producción, publicada en Firebase Hosting del proyecto `tettos-carwash`, es:
 
 - https://tettos-carwash.web.app
 - https://tettos-carwash.firebaseapp.com
 
-Hasta que el dueño publique, esa dirección puede no existir. Esta cuenta de desarrollo no es dueña de `tettos-carwash`, así que desde aquí no se publica ni se escriben datos reales.
+El sitio se publica con Firebase Hosting. Publicar el sitio y las reglas no borra documentos de Firestore ni archivos de Storage.
 
 Auth, Firestore y Storage son los del proyecto `tettos-carwash`. La configuración de `public/js/firebase-config.js` se tomó el 9 de diciembre de 2026 de la app web llamada «tettos» en ese proyecto. La transcripción de la foto no coincidía y se reemplazó. La clave web no es una contraseña de administrador: las reglas de Firestore y Storage deciden quién lee y quién escribe.
 

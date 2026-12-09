@@ -1,6 +1,6 @@
 # Arquitectura de TETTO'S Car Wash 2.0
 
-El sistema es una aplicación web de una sola página, en HTML, CSS y JavaScript, con Firebase. No hay un framework de interfaz. Tailwind se carga para la cuadrícula y los colores de marca. El diseño operativo está en `public/css/app.css`.
+El sistema es una aplicación web de una sola página, en HTML, CSS y JavaScript, con Firebase. No hay framework ni compilador. El diseño está en `public/css/app.css`. Firebase se importa desde el CDN de Google.
 
 La lógica de negocio vive en `public/js/domain.js` y no depende del navegador ni de Firebase. `public/js/operaciones.js` arma las lecturas y escrituras de cada caso. `public/js/transaccion.js` las ejecuta dentro de una transacción de Firestore. Las reglas de `firestore.rules` vuelven a comprobar rol, cupo, dinero y aislamiento. Si el navegador miente, la regla rechaza.
 

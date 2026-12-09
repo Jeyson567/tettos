@@ -77,6 +77,16 @@ Comprobaciones de solo lectura, sin crear usuarios ni documentos:
 
 No se repitió en el navegador el cobro, la aprobación ni la entrega contra el proyecto real, porque eso crearía clientes, reservas y pagos de verdad en una base vacía. Esas reglas siguen cubiertas por las 20 pruebas de dominio y por la prueba de reglas de la mañana. No se volvió a lanzar el emulador en esta revisión.
 
+## Sitio publicado y código sin compilador, 9 de diciembre de 2026
+
+Se quitó Tailwind. El sitio queda en HTML, CSS propio y JavaScript, con Firebase importado desde el CDN de Google. No hay paso de compilación.
+
+`node --test tests/domain.test.js`: 20 aprobadas, 0 fallidas. Cubren solicitud sin cupo, horario, cuarta y quinta reserva, dos aprobaciones a la vez, doble clic, cliente que no cobra, precio histórico, pago parcial, entrega, espacios, caja, placa, roles, reprogramación, inasistencia y precio «desde».
+
+Se publicó solo Hosting, sin borrar documentos. https://tettos-carwash.web.app abre el inicio: horario 08:00–18:00, capacidad 4, dirección, WhatsApp y el aviso de que la configuración aún no está guardada. El catálogo dice que no está cargado. Un correo inexistente recibió «Correo o contraseña incorrectos» y no creó cuenta. El panel sin sesión dice que es del personal. En una pantalla de 390×844 se ven el encabezado, los botones y la barra inferior.
+
+No se crearon clientes, reservas ni pagos en el proyecto real. Esas operaciones no se volvieron a ejecutar en el navegador contra producción.
+
 ## Manual
 
 `node scripts/generar-manual.mjs` escribió `documentacion/MANUAL_COMPLETO_TETTOS_CAR_WASH_2.0.pdf` el 9 de diciembre de 2026. Cabecera `%PDF-1.3`, 11 páginas, índice con las 24 secciones en las páginas 3 a 10 y la captura real del inicio en la última. La fuente editable es `scripts/generar-manual.mjs`.
