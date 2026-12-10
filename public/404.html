@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>TETTO'S Car Wash 2.0</title>
+  <script>
+    var base = location.pathname.replace(/\/[^/]*$/, "/");
+    if (!base.endsWith("/")) base += "/";
+    location.replace(base + (location.hash || "#/"));
+  </script>
+</head>
+<body>
+  <p><a href="./">Abrir TETTO'S</a></p>
+</body>
+</html>

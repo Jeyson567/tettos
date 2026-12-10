@@ -2,7 +2,7 @@
 
 Aplicación web del car wash en Poptún, Petén. El cliente y el personal la abren en el navegador. Los datos viven en Firebase Authentication, Firestore y Storage del proyecto `tettos-carwash`.
 
-La dirección de uso es https://tettos-carwash.web.app. No hace falta Java, ni el emulador, ni npm, ni una terminal para usarla.
+La dirección de uso es https://jeyson567.github.io/tettos/. No hace falta Java, ni el emulador, ni npm, ni una terminal para usarla. Firebase queda solo como Authentication, Firestore y Storage. El sitio no se publica en Firebase Hosting.
 
 El sitio está en `public/`: `index.html`, `css/app.css` y los archivos de `js/`. No hay compilador. Firebase se importa desde el CDN de Google. Las reglas están en `firestore.rules` y `storage.rules`.
 

@@ -16,6 +16,7 @@ import {
   esClienteFrecuente, recordatorioPendiente, TIPOS_VEHICULO, puedeTransicionar,
 } from "./domain.js";
 import * as op from "./operaciones.js";
+import { archivo } from "./rutas.js";
 
 const aplicacion = initializeApp(firebaseConfig);
 const auth = getAuth(aplicacion);
@@ -75,7 +76,7 @@ function nav() {
 function marco(contenido) {
   const menu = nav();
   const config = estado.config || CONFIG_INICIAL;
-  return `<header class="barra"><a class="marca" href="#/"><img src="/assets/logo.jpg" alt="Logo de TETTO'S Car Wash 2.0"><div><strong>TETTO'S</strong><span>Car Wash 2.0 · Poptún</span></div></a><nav class="menu-escritorio">${menu.escritorio}</nav></header><main id="contenido" class="pagina">${usarEmulador ? `<p class="nota">Modo de prueba: estos datos están en el emulador del desarrollador, no en el negocio.</p>` : ""}${!estado.config ? `<p class="nota">La configuración todavía no está guardada en el servidor. Horario de referencia: ${esc(config.horaApertura)} a ${esc(config.horaCierre)}.</p>` : ""}<div>${contenido}</div></main><nav class="abajo">${menu.abajo}</nav>`;
+  return `<header class="barra"><a class="marca" href="#/"><img src="${esc(archivo("assets/logo.jpg"))}" alt="Logo de TETTO'S Car Wash 2.0"><div><strong>TETTO'S</strong><span>Car Wash 2.0 · Poptún</span></div></a><nav class="menu-escritorio">${menu.escritorio}</nav></header><main id="contenido" class="pagina">${usarEmulador ? `<p class="nota">Modo de prueba: estos datos están en el emulador del desarrollador, no en el negocio.</p>` : ""}${!estado.config ? `<p class="nota">La configuración todavía no está guardada en el servidor. Horario de referencia: ${esc(config.horaApertura)} a ${esc(config.horaCierre)}.</p>` : ""}<div>${contenido}</div></main><nav class="abajo">${menu.abajo}</nav>`;
 }
 function pintar(contenido, despues) {
   document.querySelector("#app").innerHTML = marco(contenido);
@@ -83,7 +84,7 @@ function pintar(contenido, despues) {
 }
 function tarjetaServicio(servicio) {
   const precio = servicio.precioDesde ? `Desde ${formatoQuetzales(servicio.precioCentavos)}` : servicio.precioCentavos == null ? "Precio por cotizar" : formatoQuetzales(servicio.precioCentavos);
-  return `<article class="servicio-card"><a href="#/servicios/${esc(servicio.id)}"><img src="${esc(servicio.imagen)}" alt="${esc(servicio.imagenAlt || servicio.nombre)}" loading="lazy" width="800" height="1000"></a><h2>${esc(servicio.nombre)}</h2><p>${esc(servicio.resumen)}</p><p class="precio">${esc(precio)}</p><p class="ayuda">Duración estimada: ${esc(servicio.duracionMinutos)} min</p></article>`;
+  return `<article class="servicio-card"><a href="#/servicios/${esc(servicio.id)}"><img src="${esc(archivo(servicio.imagen))}" alt="${esc(servicio.imagenAlt || servicio.nombre)}" loading="lazy" width="800" height="1000"></a><h2>${esc(servicio.nombre)}</h2><p>${esc(servicio.resumen)}</p><p class="precio">${esc(precio)}</p><p class="ayuda">Duración estimada: ${esc(servicio.duracionMinutos)} min</p></article>`;
 }
 
 async function inicio() {
@@ -99,7 +100,7 @@ async function servicios() {
 async function servicio(id) {
   const item = await leer(`servicios/${id}`);
   if (!item || item.activo === false) return pintar(`<p class="vacio">Ese servicio no está disponible.</p>`);
-  pintar(`<article class="detalle tarjeta"><img src="${esc(item.imagen)}" alt="${esc(item.imagenAlt || item.nombre)}"><h1>${esc(item.nombre)}</h1><p>${esc(item.descripcion)}</p><ul>${(item.incluye || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>${item.recomendaciones ? `<p><strong>Recomendación.</strong> ${esc(item.recomendaciones)}</p>` : ""}${item.precauciones ? `<p class="nota">${esc(item.precauciones)}</p>` : ""}<p>Duración estimada: ${esc(item.duracionMinutos)} minutos. ${item.precioCentavos == null ? "El precio se confirma en el local." : item.precioDesde ? `Precio publicado desde ${dinero(item.precioCentavos)}.` : `Precio publicado ${dinero(item.precioCentavos)}.`}</p><a class="btn" href="#/reservar">Solicitar</a></article>`);
+  pintar(`<article class="detalle tarjeta"><img src="${esc(archivo(item.imagen))}" alt="${esc(item.imagenAlt || item.nombre)}"><h1>${esc(item.nombre)}</h1><p>${esc(item.descripcion)}</p><ul>${(item.incluye || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>${item.recomendaciones ? `<p><strong>Recomendación.</strong> ${esc(item.recomendaciones)}</p>` : ""}${item.precauciones ? `<p class="nota">${esc(item.precauciones)}</p>` : ""}<p>Duración estimada: ${esc(item.duracionMinutos)} minutos. ${item.precioCentavos == null ? "El precio se confirma en el local." : item.precioDesde ? `Precio publicado desde ${dinero(item.precioCentavos)}.` : `Precio publicado ${dinero(item.precioCentavos)}.`}</p><a class="btn" href="#/reservar">Solicitar</a></article>`);
 }
 function formularioAcceso(registro = false) {
   const practica = usarEmulador ? `<div class="fila"><button class="btn secundario" type="button" data-accion="practica" data-correo="admin@tettos.test">Práctica: administrador</button><button class="btn secundario" type="button" data-accion="practica" data-correo="cliente@tettos.test">Práctica: cliente</button></div><p class="ayuda">Esas cuentas solo existen en el emulador de prueba.</p>` : "";
@@ -374,7 +375,7 @@ async function alEnviar(evento) {
       resultado = await ejecutar((tx) => op.cerrarCaja(tx, { ...ctx(), totalContadoCentavos: centavos(datos.contado), observacion: datos.observacion }));
     } else if (tipo === "servicio") {
       const precio = datos.precio === "" ? null : centavos(datos.precio);
-      resultado = await ejecutar((tx) => op.guardarServicio(tx, { ...ctx(), servicio: { id: datos.id.trim(), nombre: datos.nombre, resumen: datos.resumen, descripcion: datos.descripcion, precioCentavos: precio, duracionMinutos: Number(datos.duracion), activo: formulario.activo.checked, categoria: "servicio", orden: 500, imagen: "/assets/logo.jpg", imagenAlt: datos.nombre, incluye: [], preciosPorTipo: {}, precioDesde: false, tiposVehiculo: [] } }));
+      resultado = await ejecutar((tx) => op.guardarServicio(tx, { ...ctx(), servicio: { id: datos.id.trim(), nombre: datos.nombre, resumen: datos.resumen, descripcion: datos.descripcion, precioCentavos: precio, duracionMinutos: Number(datos.duracion), activo: formulario.activo.checked, categoria: "servicio", orden: 500, imagen: "assets/logo.jpg", imagenAlt: datos.nombre, incluye: [], preciosPorTipo: {}, precioDesde: false, tiposVehiculo: [] } }));
     } else if (tipo === "promo") {
       const id = crypto.randomUUID();
       const codigo = datos.codigo.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");

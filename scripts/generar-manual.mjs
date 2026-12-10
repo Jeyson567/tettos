@@ -77,7 +77,7 @@ p("La zona horaria es America/Guatemala, la moneda es el quetzal (GTQ) y el idio
 titulo("2. Requisitos y dispositivos");
 p("El cliente y el personal entran con un navegador actualizado en teléfono, tableta o computadora. La interfaz está pensada primero para el teléfono: la barra inferior lleva a Inicio, Servicios, Reservar, Reservas y Cuenta. En el panel del local, la barra lleva a Tablero, Reservas, Espacios, Órdenes y Más. En una pantalla ancha aparecen además los enlaces superiores.");
 p("Hace falta conexión a internet para guardar. Si el navegador está sin conexión, la operación no se envía y la pantalla lo dice. No queda un cobro o una aprobación a medias solo porque se haya tocado el botón.");
-p("El uso normal es abrir https://tettos-carwash.web.app en el navegador del teléfono, la tableta o la computadora. No se instala Java, no se inicia un emulador y no se abre una terminal. El 9 de diciembre de 2026 el sitio ya responde. El catálogo y la configuración del negocio todavía no están guardados: el administrador los carga desde el panel, sin un programa aparte.");
+p("El uso normal es abrir https://jeyson567.github.io/tettos/ en el navegador del teléfono, la tableta o la computadora. No se instala Java, no se inicia un emulador y no se abre una terminal. Firebase guarda las cuentas, los datos y las fotografías. El sitio no está en Firebase Hosting. El catálogo y la configuración del negocio se cargan desde el panel cuando el administrador entra por primera vez.");
 p("El aviso «Modo de prueba» solo aparece si un desarrollador entra con el parámetro emulador=1. Esas cuentas de ensayo no existen en el negocio.");
 
 titulo("3. Inicio y cierre de sesión");

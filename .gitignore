@@ -12,3 +12,4 @@ serviceAccount*.json
 .env
 .env.*
 documentacion/capturas/*.png
+eng.traineddata

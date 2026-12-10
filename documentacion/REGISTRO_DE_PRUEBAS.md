@@ -77,6 +77,14 @@ Comprobaciones de solo lectura, sin crear usuarios ni documentos:
 
 No se repitió en el navegador el cobro, la aprobación ni la entrega contra el proyecto real, porque eso crearía clientes, reservas y pagos de verdad en una base vacía. Esas reglas siguen cubiertas por las 20 pruebas de dominio y por la prueba de reglas de la mañana. No se volvió a lanzar el emulador en esta revisión.
 
+## Rutas para GitHub Pages, 9 de diciembre de 2026 por la tarde
+
+Las rutas de CSS, JavaScript e imágenes dejaron de empezar por `/`, porque en `https://jeyson567.github.io/tettos/` eso busca los archivos en la raíz del usuario y no dentro de `/tettos/`. En local, `http://127.0.0.1:5173/` cargó `css/app.css`, el logo (708 px de ancho) y el encabezado negro.
+
+Se añadió `jeyson567.github.io` a los dominios autorizados de Authentication del proyecto `tettos-carwash`, sin quitar los que ya estaban.
+
+https://jeyson567.github.io/tettos/ se abrió y mostró el README del repositorio, no la aplicación. El repositorio remoto todavía tiene las rutas absolutas y GitHub Pages publica la raíz del repositorio. La corrección está en commits locales. El envío a `main` se detuvo porque la ventana de acceso a GitHub fue cancelada. Por eso esa dirección todavía no sirve el `index.html` nuevo.
+
 ## Sitio publicado y código sin compilador, 9 de diciembre de 2026
 
 Se quitó Tailwind. El sitio queda en HTML, CSS propio y JavaScript, con Firebase importado desde el CDN de Google. No hay paso de compilación.

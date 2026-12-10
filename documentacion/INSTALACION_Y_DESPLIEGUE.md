@@ -4,12 +4,13 @@
 
 El cliente y el personal abren el sitio en el navegador del teléfono, la tableta o la computadora. No instalan Java, no inician emuladores y no abren terminales.
 
-La dirección de producción, publicada en Firebase Hosting del proyecto `tettos-carwash`, es:
+La dirección oficial es GitHub Pages:
 
-- https://tettos-carwash.web.app
-- https://tettos-carwash.firebaseapp.com
+- https://jeyson567.github.io/tettos/
 
-El sitio se publica con Firebase Hosting. Publicar el sitio y las reglas no borra documentos de Firestore ni archivos de Storage.
+Firebase `tettos-carwash` sigue siendo Authentication, Firestore y Storage. No se usa Firebase Hosting.
+
+El HTML se publica al subir la rama `main` del repositorio `tettos`. GitHub Pages sirve la carpeta `public`. Las reglas de Firestore y Storage, si hay que actualizarlas, se publican aparte y no borran documentos.
 
 Auth, Firestore y Storage son los del proyecto `tettos-carwash`. La configuración de `public/js/firebase-config.js` se tomó el 9 de diciembre de 2026 de la app web llamada «tettos» en ese proyecto. La transcripción de la foto no coincidía y se reemplazó. La clave web no es una contraseña de administrador: las reglas de Firestore y Storage deciden quién lee y quién escribe.
 
@@ -19,15 +20,16 @@ Lo hace la persona que entra a Firebase con la cuenta propietaria de `tettos-car
 
 1. En la consola del proyecto, compare la clave web con `public/js/firebase-config.js`. Si no coincide, copie la de la consola. No invente una clave.
 2. Exporte Firestore y Storage antes de cambiar reglas, por si ya hay datos.
-3. En esta carpeta, con Firebase CLI ya iniciado en esa cuenta:
+3. En Authentication, dominios autorizados, deje `jeyson567.github.io`. Sin ese dominio el inicio de sesión desde GitHub Pages falla.
+4. Si hace falta actualizar reglas, sin tocar el sitio:
 
 ```powershell
-firebase deploy --only hosting,firestore:rules,storage --project tettos-carwash
+firebase deploy --only firestore:rules,storage --project tettos-carwash
 ```
 
-4. En Firestore cree el documento `sistema/arranque` con el correo del administrador y `consumido: false`.
-5. Esa persona abre el sitio, crea su cuenta de cliente y activa el administrador una sola vez, cuando la pantalla se lo ofrezca.
-6. Entra a Más, guarda la configuración y, si el catálogo está vacío, usa «Cargar catálogo publicado». Guardar la configuración crea los cuatro espacios y el contador de órdenes. Cargar el catálogo crea los servicios y la tarifa. No hace falta un script.
+5. En Firestore cree el documento `sistema/arranque` con el correo del administrador y `consumido: false`.
+6. Esa persona abre https://jeyson567.github.io/tettos/, crea su cuenta de cliente y activa el administrador una sola vez, cuando la pantalla se lo ofrezca.
+7. Entra a Más, guarda la configuración y, si el catálogo está vacío, usa «Cargar catálogo publicado». Guardar la configuración crea los cuatro espacios y el contador de órdenes. Cargar el catálogo crea los servicios y la tarifa. No hace falta un script.
 
 A partir de ahí el enlace del sitio es el acceso del negocio. Cloud Functions, App Check, WhatsApp Business API y pagos en línea no forman parte de este lanzamiento.
 
