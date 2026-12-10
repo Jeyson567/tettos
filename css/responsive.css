@@ -1,0 +1,13 @@
+@media (min-width: 800px) {
+  .rejilla-2 { grid-template-columns: 1.2fr 0.8fr; }
+  .rejilla-servicios { grid-template-columns: repeat(2, 1fr); }
+  .espacios { grid-template-columns: repeat(4, 1fr); }
+  .pagina { padding-bottom: 40px; }
+  .abajo { display: none; }
+  .menu-escritorio { display: flex !important; }
+}
+
+@media (min-width: 800px) {
+  .aviso { left: auto; right: 24px; width: 360px; bottom: 24px; }
+  .kpis { grid-template-columns: repeat(4, 1fr); }
+}

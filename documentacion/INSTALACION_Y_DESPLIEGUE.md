@@ -12,13 +12,13 @@ Firebase `tettos-carwash` sigue siendo Authentication, Firestore y Storage. No s
 
 El HTML se publica al subir la rama `main` del repositorio `tettos`. GitHub Pages sirve la carpeta `public`. Las reglas de Firestore y Storage, si hay que actualizarlas, se publican aparte y no borran documentos.
 
-Auth, Firestore y Storage son los del proyecto `tettos-carwash`. La configuración de `public/js/firebase-config.js` se tomó el 9 de diciembre de 2026 de la app web llamada «tettos» en ese proyecto. La transcripción de la foto no coincidía y se reemplazó. La clave web no es una contraseña de administrador: las reglas de Firestore y Storage deciden quién lee y quién escribe.
+Auth, Firestore y Storage son los del proyecto `tettos-carwash`. La configuración de `js/firebase-config.js` se tomó el 9 de diciembre de 2026 de la app web llamada «tettos» en ese proyecto. La transcripción de la foto no coincidía y se reemplazó. La clave web no es una contraseña de administrador: las reglas de Firestore y Storage deciden quién lee y quién escribe.
 
 ## Publicar, una sola vez
 
 Lo hace la persona que entra a Firebase con la cuenta propietaria de `tettos-carwash`. No use otro proyecto.
 
-1. En la consola del proyecto, compare la clave web con `public/js/firebase-config.js`. Si no coincide, copie la de la consola. No invente una clave.
+1. En la consola del proyecto, compare la clave web con `js/firebase-config.js`. Si no coincide, copie la de la consola. No invente una clave.
 2. Exporte Firestore y Storage antes de cambiar reglas, por si ya hay datos.
 3. En Authentication, dominios autorizados, deje `jeyson567.github.io`. Sin ese dominio el inicio de sesión desde GitHub Pages falla.
 4. Si hace falta actualizar reglas, sin tocar el sitio:

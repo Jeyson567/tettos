@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { assertFails, initializeTestEnvironment } from "@firebase/rules-unit-testing";
-import { CONFIG_INICIAL } from "../public/js/domain.js";
-import { SERVICIOS_INICIALES, tarifaDesdeServicios } from "../public/js/catalogo.js";
+import { CONFIG_INICIAL } from "../js/domain.js";
+import { SERVICIOS_INICIALES, tarifaDesdeServicios } from "../js/catalogo.js";
 import {
   crearSolicitudReserva,
   aprobarReserva,
@@ -11,7 +11,7 @@ import {
   abrirCaja,
   registrarPago,
   cambiarEstadoOrden,
-} from "../public/js/operaciones.js";
+} from "../js/operaciones.js";
 
 const AHORA = new Date("2026-12-09T15:00:00.000Z");
 const FECHA = "2026-12-10";

@@ -1,8 +1,8 @@
 import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
-import { CONFIG_INICIAL } from "../public/js/domain.js";
-import { SERVICIOS_INICIALES, tarifaDesdeServicios } from "../public/js/catalogo.js";
+import { CONFIG_INICIAL } from "../js/domain.js";
+import { SERVICIOS_INICIALES, tarifaDesdeServicios } from "../js/catalogo.js";
 
 process.env.FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080";
 process.env.FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9099";

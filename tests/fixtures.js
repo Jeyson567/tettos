@@ -1,5 +1,5 @@
-import { CONFIG_INICIAL } from "../public/js/domain.js";
-import { SERVICIOS_INICIALES, tarifaDesdeServicios } from "../public/js/catalogo.js";
+import { CONFIG_INICIAL } from "../js/domain.js";
+import { SERVICIOS_INICIALES, tarifaDesdeServicios } from "../js/catalogo.js";
 
 export { CONFIG_INICIAL };
 

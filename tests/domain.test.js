@@ -25,7 +25,7 @@ import {
   autorizarEntregaSinPago,
   marcarNoAsistio,
   confirmarPrecios,
-} from "../public/js/operaciones.js";
+} from "../js/operaciones.js";
 import {
   aplicarSnapshotAunqueCambieCatalogo,
   disponibilidadDelDia,
@@ -34,7 +34,11 @@ import {
   esClienteFrecuente,
   recordatorioPendiente,
   CLAVES_CUPO,
-} from "../public/js/domain.js";
+  prepararGasto,
+  prepararMovimientoInventario,
+  prepararCanje,
+  enlaceResena,
+} from "../js/domain.js";
 
 const AHORA = new Date("2026-12-09T15:00:00.000Z"); // 09:00 en Guatemala
 const HOY = "2026-12-09";
@@ -720,6 +724,18 @@ test("disponibilidad, frecuente y recordatorio salen de datos reales", () => {
   assert.equal(esClienteFrecuente(5, config), true);
   assert.equal(esClienteFrecuente(4, config), false);
   assert.equal(recordatorioPendiente("2026-10-01T15:00:00.000Z", config, AHORA), true);
+});
+
+test("gastos, inventario y canje rechazan datos inválidos y no duplican el beneficio", () => {
+  assert.equal(prepararGasto({ montoCentavos: 0, categoria: "Agua", descripcion: "Pago" }).codigo, "monto_invalido");
+  assert.equal(prepararGasto({ montoCentavos: 1500, categoria: "Agua", descripcion: "Pago del mes" }).ok, true);
+  assert.equal(prepararMovimientoInventario({ tipo: "salida", cantidad: 3, existencia: 2, minimo: 1 }).codigo, "existencia_insuficiente");
+  assert.equal(prepararMovimientoInventario({ tipo: "entrada", cantidad: 4, existencia: 1, minimo: 2 }).existencia, 5);
+  assert.equal(prepararCanje({ visitas: 4, umbral: 5, yaCanjeado: false }).codigo, "visitas_insuficientes");
+  assert.equal(prepararCanje({ visitas: 5, umbral: 5, yaCanjeado: true }).codigo, "canje_duplicado");
+  assert.equal(enlaceResena("").enlace, "");
+  assert.equal(enlaceResena("javascript:alert(1)").codigo, "enlace_resena_invalido");
+  assert.equal(enlaceResena("https://maps.app.goo.gl/ejemplo").ok, true);
 });
 
 async function prepararOrdenCobrable(mem) {

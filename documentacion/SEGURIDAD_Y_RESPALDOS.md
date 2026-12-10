@@ -10,7 +10,7 @@ Storage: las fotos de vehículos las escribe el dueño o el personal, hasta 5 MB
 
 ## Límites conocidos
 
-- La clave web de `public/js/firebase-config.js` está transcrita y no fue verificada contra Google. Confírmela antes de publicar.
+- La clave web de `js/firebase-config.js` está transcrita y no fue verificada contra Google. Confírmela antes de publicar.
 - Un usuario que ya inició sesión y conoce una placa puede leer el documento de esa placa. No puede listar todas.
 - Recepción o administración pueden escribir el cupo de una reserva sin actualizar la agenda, porque Firestore no permite que ambos documentos se comprueben mutuamente con `getAfter` sin agotar el límite de evaluación. La aplicación escribe los dos. La agenda rechaza un mapa incoherente cuando sí se escribe.
 - No hay App Check. Cualquiera con la clave web puede intentar llamar a Firebase; las reglas son el control.

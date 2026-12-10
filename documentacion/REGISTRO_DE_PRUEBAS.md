@@ -98,3 +98,13 @@ No se crearon clientes, reservas ni pagos en el proyecto real. Esas operaciones 
 ## Manual
 
 `node scripts/generar-manual.mjs` escribió `documentacion/MANUAL_COMPLETO_TETTOS_CAR_WASH_2.0.pdf` el 9 de diciembre de 2026. Cabecera `%PDF-1.3`, 11 páginas, índice con las 24 secciones en las páginas 3 a 10 y la captura real del inicio en la última. La fuente editable es `scripts/generar-manual.mjs`.
+
+## Reconstrucción en la raíz, 9 de diciembre de 2026 por la noche
+
+`index.html`, `css/`, `js/` y `assets/` quedaron en la raíz del repositorio, que es la carpeta que GitHub Pages publica. Se eliminó la copia de `public/` y el flujo que publicaba esa carpeta. Hay un respaldo en `C:\Users\tubom\Downloads\TETTOS_RESPALDO_20261209`, fuera del repositorio.
+
+`node --test tests/domain.test.js`: 21 aprobadas, 0 fallidas. La prueba nueva cubre gasto inválido, salida de inventario sin existencia, canje repetido y un enlace de reseña que no es https de Google.
+
+En http://127.0.0.1:5173, conectado al proyecto real y sin emulador: respondieron 200 el HTML, los tres CSS, `js/app.js`, el logo y `assets/images/paquete-basico.jpg`. El inicio mostró el logo, Poptún, horario 08:00 a 18:00, capacidad 4, WhatsApp 47971559 y el aviso de que la configuración no está guardada. En 1920 px la barra inferior queda oculta y el menú superior visible. En 390 px ocurre lo contrario y no hay desplazamiento horizontal. Un correo inexistente recibió «Correo o contraseña incorrectos». El panel sin sesión dice que es del personal. Reservar sin sesión vuelve a Entrar. El lobby muestra la dirección para QR o NFC y no inventa el enlace de Google Maps. Recargar `#/entrar` vuelve a mostrar el formulario.
+
+No se crearon clientes, reservas, pagos, gastos ni productos en producción. Las reglas nuevas de gastos, inventario y canjes están en el repositorio y no se publicaron. La dirección https://jeyson567.github.io/tettos/ sigue mostrando el README hasta que este cambio se envíe a `main`.

@@ -1,15 +1,15 @@
 # Arquitectura de TETTO'S Car Wash 2.0
 
-El sistema es una aplicación web de una sola página, en HTML, CSS y JavaScript, con Firebase. No hay framework ni compilador. El diseño está en `public/css/app.css`. Firebase se importa desde el CDN de Google.
+El sistema es una aplicación web de una sola página, en HTML, CSS y JavaScript, con Firebase. No hay framework ni compilador. El diseño está en `css/styles.css`, `css/components.css` y `css/responsive.css`. Firebase se importa desde el CDN de Google.
 
-La lógica de negocio vive en `public/js/domain.js` y no depende del navegador ni de Firebase. `public/js/operaciones.js` arma las lecturas y escrituras de cada caso. `public/js/transaccion.js` las ejecuta dentro de una transacción de Firestore. Las reglas de `firestore.rules` vuelven a comprobar rol, cupo, dinero y aislamiento. Si el navegador miente, la regla rechaza.
+La lógica de negocio vive en `js/domain.js` y no depende del navegador ni de Firebase. `js/operaciones.js` arma las lecturas y escrituras de cada caso. `js/transaccion.js` las ejecuta dentro de una transacción de Firestore. Las reglas de `firestore.rules` vuelven a comprobar rol, cupo, dinero y aislamiento. Si el navegador miente, la regla rechaza.
 
 Cloud Functions no están desplegadas y no hay botones que las llamen. El plan activo puede ser Spark. Las operaciones críticas no esperan a una función en la nube: viajan en la transacción y las valida la regla.
 
 ## Carpetas
 
 - `public/`: sitio. `index.html`, `css/app.css`, `js/app.js` y el dominio.
-- `public/assets/`: copias optimizadas. Los originales siguen en `01_Recursos_Visuales/` y no se modifican.
+- `assets/`: copias optimizadas. Los originales siguen en `01_Recursos_Visuales/` y no se modifican.
 - `scripts/generar-reglas.js`: genera `firestore.rules`. No edite el archivo generado a mano.
 - `scripts/servidor.mjs`: vista previa en el puerto 5173. Habla con Firebase real, salvo que la dirección lleve `?emulador=1`.
 - `scripts/sembrar.mjs`: llena solo el emulador de prueba.

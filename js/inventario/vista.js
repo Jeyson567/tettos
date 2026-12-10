@@ -1,0 +1,6 @@
+export function vistaInventario(productos, esc) {
+  const filas = productos
+    .map((p) => `<tr><td>${esc(p.nombre)}</td><td>${esc(p.existencia)}</td><td>${esc(p.minimo || 0)}</td><td>${p.bajo ? "Bajo" : "Normal"}</td></tr>`)
+    .join("");
+  return `<h1>Inventario</h1><p class="ayuda">Las existencias las modifica administración. El historial queda en la fecha de actualización de cada producto.</p><table><tr><th>Producto</th><th>Existencia</th><th>Mínimo</th><th>Alerta</th></tr>${filas || `<tr><td colspan="4">No hay productos.</td></tr>`}</table><form class="tarjeta" data-form="inventario"><h2>Entrada, salida o ajuste</h2><label class="campo"><span>Identificador, vacío para un producto nuevo</span><input name="id" placeholder="shampoo"></label><label class="campo"><span>Nombre</span><input name="nombre" required></label><label class="campo"><span>Movimiento</span><select name="tipo"><option value="entrada">Entrada</option><option value="salida">Salida</option><option value="ajuste">Ajuste al número indicado</option></select></label><label class="campo"><span>Cantidad</span><input name="cantidad" type="number" min="1" step="1" required></label><label class="campo"><span>Mínimo para alerta</span><input name="minimo" type="number" min="0" step="1" value="1"></label><button class="btn">Guardar</button></form>`;
+}

@@ -2,9 +2,9 @@ import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
 const origen = "01_Recursos_Visuales";
-const destino = "public/assets/servicios";
+const destino = "assets/images";
 await mkdir(destino, { recursive: true });
-await mkdir("public/assets", { recursive: true });
+await mkdir("assets/logos", { recursive: true });
 
 const pares = [
   ["01_Lavado_de_chasis.jpg", "lavado-chasis.jpg"],
@@ -37,6 +37,6 @@ await sharp(`${origen}/08_Logo_Tettos_Car_Wash.jpg`)
   .rotate()
   .resize({ width: 720, withoutEnlargement: true })
   .jpeg({ quality: 86, mozjpeg: true })
-  .toFile("public/assets/logo.jpg");
+  .toFile("assets/logos/logo.jpg");
 
 console.log("Imágenes optimizadas sin modificar los originales.");

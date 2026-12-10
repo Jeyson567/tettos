@@ -4,7 +4,7 @@ Aplicación web del car wash en Poptún, Petén. El cliente y el personal la abr
 
 La dirección de uso es https://jeyson567.github.io/tettos/. No hace falta Java, ni el emulador, ni npm, ni una terminal para usarla. Firebase queda solo como Authentication, Firestore y Storage. El sitio no se publica en Firebase Hosting.
 
-El sitio está en `public/`: `index.html`, `css/app.css` y los archivos de `js/`. No hay compilador. Firebase se importa desde el CDN de Google. Las reglas están en `firestore.rules` y `storage.rules`.
+`index.html` está en la raíz, que es lo que GitHub Pages publica. El diseño está en `css/`, la aplicación en `js/` y las imágenes en `assets/`. No hay compilador. Firebase se importa desde el CDN de Google. Las reglas están en `firestore.rules` y `storage.rules`.
 
 El procedimiento de publicación está en `documentacion/INSTALACION_Y_DESPLIEGUE.md`. El manual de uso es `documentacion/MANUAL_COMPLETO_TETTOS_CAR_WASH_2.0.pdf`.
 

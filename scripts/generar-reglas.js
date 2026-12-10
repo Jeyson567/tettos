@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { CLAVES_CUPO } from "../public/js/domain.js";
+import { CLAVES_CUPO } from "../js/domain.js";
 
 const revisa = (nombre) => Array.from({ length: 8 }, (_, i) => `(${nombre}.size() < ${i + 1} || slotDelta(${nombre}[${i}], antes, despues, limite, fecha))`).join("\n        && ");
 
@@ -474,6 +474,43 @@ service cloud.firestore {
         && request.resource.data.leida == true
         && (resource.data.destinatarioUid == request.auth.uid || (resource.data.destinatarioUid == "personal" && esPersonal()));
       allow delete: if false;
+    }
+
+    match /gastos/{id} {
+      allow read: if esCaja();
+      allow create: if esCaja()
+        && request.resource.data.montoCentavos is int
+        && request.resource.data.montoCentavos > 0
+        && request.resource.data.registradoPor == request.auth.uid
+        && request.resource.data.anulado == false
+        && request.resource.data.descripcion.size() > 0
+        && request.resource.data.descripcion.size() <= 200;
+      allow update: if esAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["anulado", "motivoAnulacion", "anuladoPor"])
+        && request.resource.data.anulado == true
+        && resource.data.anulado == false;
+      allow delete: if false;
+    }
+
+    match /inventario/{id} {
+      allow read: if esPersonal();
+      allow create, update: if esAdmin()
+        && request.resource.data.existencia is int
+        && request.resource.data.existencia >= 0
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.nombre.size() <= 80;
+      allow delete: if false;
+    }
+
+    match /canjes/{id} {
+      allow read: if esAdmin() || esRecepcion() || (firmado() && resource.data.clienteUid == request.auth.uid);
+      allow create: if (esAdmin() || esRecepcion())
+        && request.resource.data.clienteUid is string
+        && request.resource.data.entregadoPor == request.auth.uid
+        && request.resource.data.visitas is int
+        && request.resource.data.visitas >= request.resource.data.umbral
+        && get(/databases/$(database)/documents/usuarios/$(request.resource.data.clienteUid)).data.serviciosEntregados >= request.resource.data.umbral;
+      allow update, delete: if false;
     }
 
     match /eventos/{id} {

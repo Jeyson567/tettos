@@ -72,6 +72,7 @@ item("Solicitudes, reservas, agenda y cuatro espacios físicos.");
 item("Órdenes de trabajo, inspección, estados y fotografías.");
 item("Pagos locales, caja, historial y evaluación.");
 item("Tablero, clientes, personal, configuración, avisos y auditoría.");
+item("Lobby con la dirección para QR o NFC, gastos, inventario, visitas y reportes.");
 p("La zona horaria es America/Guatemala, la moneda es el quetzal (GTQ) y el idioma de la interfaz es español. Esos tres valores no se cambian desde la pantalla de configuración.");
 
 titulo("2. Requisitos y dispositivos");
@@ -177,7 +178,7 @@ p("El historial del cliente muestra sus órdenes terminadas. La auditoría, en M
 titulo("19. Seguridad y fotografías");
 p("Un visitante sin sesión no lee vehículos ni órdenes. Un cliente no lee el vehículo, la orden, el pago ni las fotos de otro. No puede crear un pago ni aprobar su propia reserva. No puede cambiar su rol a administrador si no existe el arranque autorizado de una sola vez. Operador no lista todas las fichas de clientes.");
 p("Las placas se consultan de una en una para impedir duplicados. Quien conoce una placa puede saber qué identificador interno la tiene. No hay un listado público de placas. Las fotografías de órdenes solo las sube el personal mientras la orden sigue abierta, y el cliente solo lee las de su orden.");
-p("La clave web de Firebase que está en el proyecto debe confirmarse en la consola antes de publicar. No se verificó contra Google en este trabajo. La captura de configuración no se muestra en el sitio ni debe subirse a GitHub.");
+p("La clave web se tomó de la aplicación «tettos» del proyecto tettos-carwash. Un intento de entrada con un correo que no existe respondió «Correo o contraseña incorrectos», así que la clave es aceptada. La captura de configuración no se muestra en el sitio ni debe subirse a GitHub.");
 
 titulo("20. Cuando algo sale mal");
 sub("Internet caído");
@@ -220,10 +221,12 @@ item("Aviso interno: notificación dentro del sistema. No es un WhatsApp.");
 
 titulo("24. Anexo: estados");
 p("Reserva: pendiente de aprobación, aprobada, rechazada, cancelada, no se presentó, atendida. Orden: recibida, en inspección, en proceso, en revisión final, listo para entregar, entregado, cancelada. Pago: pendiente, parcial, pagado, sin cargo. Espacio: disponible, reservado, ocupado, en limpieza, pendiente de liberación.");
-p("Funciones listas en esta versión: catálogo administrable, cuentas, vehículos, solicitudes con cupo real, aprobación, reprogramación, no asistencia, ingreso directo, órdenes, inspección, estados por rol, pagos parciales y totales, rechazo de excedente, caja, tablero con datos reales, promociones, cotizaciones, avisos internos, configuración, auditoría y evaluación única. Funciones no activas: WhatsApp Business API, notificaciones push, pagos en línea, App Check y Cloud Functions desplegadas. La aprobación, el cupo, el pago y la caja se controlan con transacciones y reglas de Firestore, no solo con la pantalla.");
+p("Funciones listas en esta versión: catálogo administrable, cuentas, vehículos, solicitudes con cupo real, aprobación, reprogramación, no asistencia, ingreso directo, órdenes, inspección, estados por rol, pagos parciales y totales, rechazo de excedente, caja, tablero con datos reales, promociones, cotizaciones, avisos internos, configuración, auditoría, evaluación única y lobby. El lobby muestra la dirección pública para imprimir un QR o programar una etiqueta NFC. No hay un lector NFC dentro del sistema. La reseña de Google Maps solo aparece si administración guarda un enlace https real de Google.");
+p("Gastos, inventario y el canje de cliente frecuente están en la aplicación y en las reglas del repositorio. Esas reglas nuevas no se publicaron en producción: hasta publicarlas, esas pantallas avisan que la operación no está autorizada y no escriben datos. Las visitas que ve el cliente salen de las entregas ya registradas. Los reportes de ingresos salen de las métricas reales; los gastos del mes aparecen cuando la colección esté autorizada.");
+p("Funciones no activas: WhatsApp Business API, notificaciones push, pagos en línea, App Check y Cloud Functions desplegadas. La aprobación, el cupo, el pago y la caja se controlan con transacciones y reglas de Firestore, no solo con la pantalla.");
 
 doc.addPage();
-doc.fillColor("#1a1a1a").font("Helvetica").fontSize(9).text("Captura real de la pantalla de inicio en un viewport de teléfono, tomada el 9 de diciembre de 2026 en el emulador local. El aviso azul indica que esos datos no son los de producción.", 56, 58, { width: 480 });
+doc.fillColor("#1a1a1a").font("Helvetica").fontSize(9).text("Captura de la pantalla de inicio en un teléfono, tomada el 9 de diciembre de 2026 en la vista local conectada al proyecto tettos-carwash. El aviso indica que la configuración del negocio todavía no está guardada.", 56, 58, { width: 480 });
 doc.image("documentacion/capturas/inicio-movil.png", 150, 100, { fit: [280, 520], align: "center" });
 
 doc.switchToPage(paginaIndice);

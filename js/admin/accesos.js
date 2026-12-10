@@ -1,0 +1,15 @@
+export const ACCESOS = Object.freeze([
+  ["/panel/caja", "Caja", "caja.gestionar"],
+  ["/panel/gastos", "Gastos", "gastos.ver"],
+  ["/panel/pagos", "Pagos del día", "pagos.registrar"],
+  ["/panel/catalogo", "Catálogo", "servicios.editar"],
+  ["/panel/promociones", "Promociones", "promociones.editar"],
+  ["/panel/clientes", "Clientes", "clientes.ver"],
+  ["/panel/fidelizacion", "Fidelización", "fidelizacion.canjear"],
+  ["/panel/inventario", "Inventario", "inventario.editar"],
+  ["/panel/reportes", "Reportes", "reportes.ver"],
+  ["/panel/personal", "Personal", "personal.editar"],
+  ["/panel/configuracion", "Configuración", "config.editar"],
+  ["/panel/auditoria", "Auditoría", "auditoria.ver"],
+  ["/panel/cotizaciones", "Cotizaciones", "reservas.gestionar"],
+]);
