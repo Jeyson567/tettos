@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Mi cuenta · TETTO'S Car Wash 2.0</title>
+  <link rel="icon" href="assets/logos/logo.jpg">
+  <link rel="stylesheet" href="css/publico.css">
+  <script type="importmap">
+  { "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js",
+    "firebase/storage": "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js"
+  } }
+  </script>
+</head>
+<body class="espera">
+  <a class="sr" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <a class="marca" href="index.html"><img src="assets/logos/logo.jpg" alt="Logo de TETTO'S"><span>TETTO'S<small>Car Wash 2.0 · Poptún</small></span></a>
+    <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="reservar.html">Reservar</a>
+    <a href="mis-reservas.html">Mis reservas</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="login.html" data-visita="fuera">Entrar</a>
+    <a href="mi-cuenta.html" data-visita="dentro" hidden>Mi cuenta</a>
+    <a href="admin/dashboard.html" data-visita="personal" hidden>Panel</a></nav>
+  </header>
+  <main id="contenido" class="pagina">
+    <h1 id="nombre">Mi cuenta</h1>
+    <p id="correo"></p>
+    <p id="telefono"></p>
+    <p id="visitas"></p>
+    <p id="nivel"></p>
+    <div class="fila">
+      <a class="btn secundario" href="mis-vehiculos.html">Vehículos</a>
+      <a class="btn secundario" href="mis-reservas.html">Reservas</a>
+      <a class="btn secundario" href="historial.html">Historial</a>
+      <button class="btn peligro" type="button" data-salir>Cerrar sesión</button>
+    </div>
+    <h2>Avisos</h2>
+    <div id="avisos"></div></main>
+  <nav class="abajo">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="reservar.html">Reservar</a>
+    <a href="mis-reservas.html">Reservas</a>
+    <a href="mi-cuenta.html">Cuenta</a></nav>
+  <script type="module" src="js/paginas/cuenta.js"></script>
+</body>
+</html>

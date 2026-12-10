@@ -108,3 +108,19 @@ No se crearon clientes, reservas ni pagos en el proyecto real. Esas operaciones 
 En http://127.0.0.1:5173, conectado al proyecto real y sin emulador: respondieron 200 el HTML, los tres CSS, `js/app.js`, el logo y `assets/images/paquete-basico.jpg`. El inicio mostró el logo, Poptún, horario 08:00 a 18:00, capacidad 4, WhatsApp 47971559 y el aviso de que la configuración no está guardada. En 1920 px la barra inferior queda oculta y el menú superior visible. En 390 px ocurre lo contrario y no hay desplazamiento horizontal. Un correo inexistente recibió «Correo o contraseña incorrectos». El panel sin sesión dice que es del personal. Reservar sin sesión vuelve a Entrar. El lobby muestra la dirección para QR o NFC y no inventa el enlace de Google Maps. Recargar `#/entrar` vuelve a mostrar el formulario.
 
 No se crearon clientes, reservas, pagos, gastos ni productos en producción. Las reglas nuevas de gastos, inventario y canjes están en el repositorio y no se publicaron. La dirección https://jeyson567.github.io/tettos/ sigue mostrando el README hasta que este cambio se envíe a `main`.
+
+## Portal y panel en páginas separadas, 9 de diciembre de 2026 por la noche
+
+Se reemplazó la aplicación de una sola página por páginas HTML independientes: diez del cliente, `setup.html` y dieciséis en `admin/`. Cada una carga su propio módulo. El respaldo previo quedó en `C:\Users\tubom\Downloads\TETTOS_RESPALDO_MULTIPAGINA_20261209`.
+
+En http://127.0.0.1:5173, contra el proyecto real y sin crear datos:
+
+- Las 27 páginas y los CSS, `js/sesion.js` y el logo respondieron 200.
+- El inicio mostró horario 08:00–18:00, capacidad 4, dirección, WhatsApp y el aviso de configuración pendiente. El catálogo dice que no está cargado.
+- `reservar.html` sin sesión abrió `login.html?siguiente=reservar.html`.
+- `admin/dashboard.html` sin sesión volvió a `index.html`.
+- Un listado anónimo de `usuarios` respondió `permission-denied`.
+- `setup.html` conectó Authentication, Firestore y Storage, marcó `config/negocio` como pendiente y los documentos internos como protegidos. El formulario del establecimiento no se muestra sin administrador.
+- Un correo inexistente recibió «Correo o contraseña incorrectos» y siguió en Entrar.
+
+No se publicaron reglas ni se envió el cambio a GitHub. La dirección pública sigue sin este portal hasta ese envío.

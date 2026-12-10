@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportes · Administración TETTO'S</title>
+  <link rel="icon" href="../assets/logos/logo.jpg">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="importmap">
+  { "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js",
+    "firebase/storage": "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js"
+  } }
+  </script>
+</head>
+<body class="espera">
+  <a class="sr" href="#contenido">Saltar al contenido</a>
+  <div class="app">
+    <aside class="lateral">
+    <a class="marca" href="index.html"><img src="../assets/logos/logo.jpg" alt="Logo de TETTO'S"><span>TETTO'S<small>Administración</small></span></a>
+    <p data-sesion="nombre"></p>
+    <p data-sesion="rol"></p>
+    <nav>
+      <a href="dashboard.html">Tablero</a>
+      <a href="reservas.html" data-permiso="reservas.gestionar">Reservas</a>
+      <a href="ordenes.html">Órdenes</a>
+      <a href="clientes.html" data-permiso="clientes.ver">Clientes</a>
+      <a href="vehiculos.html">Vehículos</a>
+      <a href="servicios.html" data-permiso="servicios.editar">Servicios</a>
+      <a href="empleados.html" data-permiso="personal.editar">Empleados</a>
+      <a href="caja.html" data-permiso="caja.gestionar">Caja</a>
+      <a href="ventas.html" data-permiso="ingresos.ver">Ventas</a>
+      <a href="pagos.html" data-permiso="pagos.registrar">Pagos</a>
+      <a href="gastos.html" data-permiso="gastos.ver">Gastos</a>
+      <a href="inventario.html" data-permiso="inventario.editar">Inventario</a>
+      <a href="fidelizacion.html" data-permiso="fidelizacion.canjear">Fidelización</a>
+      <a href="reportes.html" data-permiso="reportes.ver">Reportes</a>
+      <a href="configuracion.html" data-permiso="config.editar">Configuración</a>
+    </nav>
+    <a href="../index.html">Portal del cliente</a>
+    <button type="button" data-salir>Cerrar sesión</button></aside>
+    <main id="contenido" class="contenido"><div data-modulo>
+    <h1>Reportes</h1>
+    <div class="kpis">
+      <article class="tarjeta kpi"><strong id="hoy">Q0.00</strong><span>Ventas de hoy</span></article>
+      <article class="tarjeta kpi"><strong id="mes">Q0.00</strong><span>Ventas del mes</span></article>
+      <article class="tarjeta kpi"><strong id="gastos">Q0.00</strong><span>Gastos del mes</span></article>
+      <article class="tarjeta kpi"><strong id="utilidad">Q0.00</strong><span>Utilidad estimada</span></article>
+    </div>
+    <h2>Servicios entregados</h2><div id="servicios"></div>
+    <p class="nota">La utilidad resta los gastos registrados a los ingresos del mes.</p></div></main>
+  </div>
+  <script type="module" src="../js/admin/reportes.js"></script>
+</body>
+</html>

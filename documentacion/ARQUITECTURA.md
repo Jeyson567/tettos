@@ -1,6 +1,6 @@
 # Arquitectura de TETTO'S Car Wash 2.0
 
-El sistema es una aplicación web de una sola página, en HTML, CSS y JavaScript, con Firebase. No hay framework ni compilador. El diseño está en `css/styles.css`, `css/components.css` y `css/responsive.css`. Firebase se importa desde el CDN de Google.
+El sistema son dos sitios en HTML, CSS y JavaScript, con Firebase. El portal del cliente usa páginas en la raíz. El panel del personal usa páginas en `admin/`. `setup.html` solo comprueba y, con un administrador ya autorizado, guarda la configuración. No hay framework ni compilador. El diseño está en `css/styles.css`, `css/components.css` y `css/responsive.css`. Firebase se importa desde el CDN de Google.
 
 La lógica de negocio vive en `js/domain.js` y no depende del navegador ni de Firebase. `js/operaciones.js` arma las lecturas y escrituras de cada caso. `js/transaccion.js` las ejecuta dentro de una transacción de Firestore. Las reglas de `firestore.rules` vuelven a comprobar rol, cupo, dinero y aislamiento. Si el navegador miente, la regla rechaza.
 

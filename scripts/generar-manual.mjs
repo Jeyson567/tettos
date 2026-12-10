@@ -78,7 +78,8 @@ p("La zona horaria es America/Guatemala, la moneda es el quetzal (GTQ) y el idio
 titulo("2. Requisitos y dispositivos");
 p("El cliente y el personal entran con un navegador actualizado en teléfono, tableta o computadora. La interfaz está pensada primero para el teléfono: la barra inferior lleva a Inicio, Servicios, Reservar, Reservas y Cuenta. En el panel del local, la barra lleva a Tablero, Reservas, Espacios, Órdenes y Más. En una pantalla ancha aparecen además los enlaces superiores.");
 p("Hace falta conexión a internet para guardar. Si el navegador está sin conexión, la operación no se envía y la pantalla lo dice. No queda un cobro o una aprobación a medias solo porque se haya tocado el botón.");
-p("El uso normal es abrir https://jeyson567.github.io/tettos/ en el navegador del teléfono, la tableta o la computadora. No se instala Java, no se inicia un emulador y no se abre una terminal. Firebase guarda las cuentas, los datos y las fotografías. El sitio no está en Firebase Hosting. El catálogo y la configuración del negocio se cargan desde el panel cuando el administrador entra por primera vez.");
+p("El uso normal es abrir https://jeyson567.github.io/tettos/ en el navegador del teléfono, la tableta o la computadora. No se instala Java, no se inicia un emulador y no se abre una terminal. Firebase guarda las cuentas, los datos y las fotografías. El sitio no está en Firebase Hosting.");
+p("El cliente usa páginas separadas: inicio, servicios, reservar, entrar, registro, mi cuenta, mis reservas, mis vehículos, historial y contacto. El personal usa las páginas de admin, con menú lateral. Un cliente que abra una dirección de admin vuelve al portal. setup.html comprueba Authentication, Firestore y Storage, muestra qué documentos faltan y explica cómo crear sistema/arranque en la consola. No asigna administrador si el correo no está autorizado en ese documento, no guarda contraseñas y no borra datos. Guardar el establecimiento pide confirmación y solo lo acepta un administrador.");
 p("El aviso «Modo de prueba» solo aparece si un desarrollador entra con el parámetro emulador=1. Esas cuentas de ensayo no existen en el negocio.");
 
 titulo("3. Inicio y cierre de sesión");
@@ -226,7 +227,7 @@ p("Gastos, inventario y el canje de cliente frecuente están en la aplicación y
 p("Funciones no activas: WhatsApp Business API, notificaciones push, pagos en línea, App Check y Cloud Functions desplegadas. La aprobación, el cupo, el pago y la caja se controlan con transacciones y reglas de Firestore, no solo con la pantalla.");
 
 doc.addPage();
-doc.fillColor("#1a1a1a").font("Helvetica").fontSize(9).text("Captura de la pantalla de inicio en un teléfono, tomada el 9 de diciembre de 2026 en la vista local conectada al proyecto tettos-carwash. El aviso indica que la configuración del negocio todavía no está guardada.", 56, 58, { width: 480 });
+doc.fillColor("#1a1a1a").font("Helvetica").fontSize(9).text("Captura del portal público en teléfono, tomada el 9 de diciembre de 2026 contra el proyecto tettos-carwash. El aviso indica que la configuración del negocio todavía no está guardada. La reseña de Google no aparece porque no hay un enlace guardado.", 56, 58, { width: 480 });
 doc.image("documentacion/capturas/inicio-movil.png", 150, 100, { fit: [280, 520], align: "center" });
 
 doc.switchToPage(paginaIndice);

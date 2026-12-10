@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Contacto · TETTO'S Car Wash 2.0</title>
+  <link rel="icon" href="assets/logos/logo.jpg">
+  <link rel="stylesheet" href="css/publico.css">
+  <script type="importmap">
+  { "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js",
+    "firebase/storage": "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js"
+  } }
+  </script>
+</head>
+<body class="espera">
+  <a class="sr" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <a class="marca" href="index.html"><img src="assets/logos/logo.jpg" alt="Logo de TETTO'S"><span>TETTO'S<small>Car Wash 2.0 · Poptún</small></span></a>
+    <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="reservar.html">Reservar</a>
+    <a href="mis-reservas.html">Mis reservas</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="login.html" data-visita="fuera">Entrar</a>
+    <a href="mi-cuenta.html" data-visita="dentro" hidden>Mi cuenta</a>
+    <a href="admin/dashboard.html" data-visita="personal" hidden>Panel</a></nav>
+  </header>
+  <main id="contenido" class="pagina">
+    <h1>Contacto</h1>
+    <section class="tarjeta">
+      <p id="direccion">Barrio el centro, Poptún, Petén</p>
+      <p id="horario">08:00 a 18:00</p>
+      <p>Teléfono <span id="telefono">47971559</span></p>
+      <p><a class="btn whatsapp" id="whatsapp" href="https://wa.me/50247971559" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+      <a class="btn secundario" id="resena" href="#" hidden>Dejar reseña en Google Maps</a>
+      <p id="sin-resena" hidden>La reseña de Google aparece cuando administración guarda el enlace real del negocio.</p>
+    </section>
+    <section class="tarjeta">
+      <h2>Lobby para QR o NFC</h2>
+      <p>Esta dirección se imprime en el código QR o se graba en la etiqueta NFC. El teléfono abre el portal.</p>
+      <p id="lobby"></p>
+      <p class="nota">El sistema no incluye un lector NFC. La etiqueta se programa con esta dirección.</p>
+    </section></main>
+  <nav class="abajo">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="reservar.html">Reservar</a>
+    <a href="mis-reservas.html">Reservas</a>
+    <a href="mi-cuenta.html">Cuenta</a></nav>
+  <script type="module" src="js/paginas/contacto.js"></script>
+</body>
+</html>
